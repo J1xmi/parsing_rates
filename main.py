@@ -25,41 +25,7 @@ class CurrencyTable:
                     "rate":     cols[4].get_text(strip=True),
                 })
 
-    def print(self):
-        if not self.rows:
-            print("Дані відсутні")
-            return
-
-        col_widths = {
-            "code_num": 14,
-            "code_lit": 14,
-            "name":     60  ,
-            "rate":     16,
-        }
-
-        def fmt_row(r):
-            return (
-                f"| {r['code_num']:^{col_widths['code_num']}} "
-                f"| {r['code_lit']:^{col_widths['code_lit']}} "
-                f"| {r['name']:<{col_widths['name']}} "
-                f"| {r['rate']:>{col_widths['rate']}} |"
-            )
-
-        header = fmt_row({
-            "code_num": "Код цифровий",
-            "code_lit": "Код літерний",
-            "name":     "Назва валюти",
-            "rate":     "Офіційний курс",
-        })
-
-        separator = "-" * len(header)
-        print(header)
-        print(separator)
-        for row in self.rows:
-            print(fmt_row(row))
-
-
 if __name__ == "__main__":
     ct = CurrencyTable()
     ct.fetch()
-    ct.print()
+    print(ct.rows)
